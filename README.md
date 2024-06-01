@@ -2,6 +2,8 @@
 
 This is the backend of Natural Intelligence.
 
+The backend is deployed at: https://natural-intelligence-natural-intelligence-f5f122e7.koyeb.app/
+
 ## TODO
 - integrate with frontend
 - integrate RAG prototype
