@@ -1,5 +1,5 @@
 from django.core.management.base import BaseCommand
-from NI_api.models import Question
+from NI_api.models import Question, Answer
 
 # python manage.py seed --mode=refresh
 
@@ -25,6 +25,7 @@ def clear_data():
     """Deletes all the table data"""
     # logger.info("Delete Question instances")
     Question.objects.all().delete()
+    Answer.objects.all().delete()
 
 
 def create_question(id: int):
@@ -37,6 +38,19 @@ def create_question(id: int):
     question.save()
     # logger.info("{} question created.".format(question))
     return question
+
+
+def create_answer(question, id):
+    # logger.info("Creating answer")
+    answer = Answer(
+        body="Answer Body {} of question {}".format(id, question.id),
+        user_id=1,
+        question=question.id
+    )
+    answer.save()
+    # logger.info("{} answer created.".format(answer))
+    return answer
+
 
 def run_seed(self, mode):
     """ Seed database based on mode
@@ -51,4 +65,7 @@ def run_seed(self, mode):
 
     # Creating 15 questions
     for i in range(15):
-        create_question(i)
+        q = create_question(i)
+        # Creating 3 answers for each question
+        for j in range(3):
+            create_answer(q, j)
