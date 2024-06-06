@@ -43,7 +43,7 @@ def create_question(id: int):
 def create_answer(question, id):
     # logger.info("Creating answer")
     answer = Answer(
-        body="Answer Body {} of question {}".format(id, question.id),
+        body="Answer Body {}".format(id),
         user_id=1,
         question=question
     )
