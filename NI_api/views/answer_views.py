@@ -16,9 +16,11 @@ from drf_spectacular.utils import extend_schema_view, extend_schema
 )
 class AnswersList(ListCreateAPIView):
     
-    queryset = Answer.objects.all()
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticatedOrReadOnly]
+
+    def get_queryset(self):
+        return Answer.objects.filter(question_id=self.kwargs["pk"])
     
     def get_serializer_class(self):
         if self.request.method == "POST":
