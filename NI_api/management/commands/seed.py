@@ -45,7 +45,7 @@ def create_answer(question, id):
     answer = Answer(
         body="Answer Body {} of question {}".format(id, question.id),
         user_id=1,
-        question=question.id
+        question=question
     )
     answer.save()
     # logger.info("{} answer created.".format(answer))
