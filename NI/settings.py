@@ -189,3 +189,8 @@ DJOSER = {
         'current_user': 'NI_api.serializers.UserSerializer',
     },
 }
+
+# Hitcount settings
+HITCOUNT_KEEP_HIT_ACTIVE = { 'days': 7 }
+HITCOUNT_HITS_PER_IP_LIMIT = 0
+
