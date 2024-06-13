@@ -25,6 +25,7 @@ class QuestionReadSerializer(serializers.ModelSerializer):
         representation["accepted_answer"] = instance.answers.filter(accepted=True).exists()
         representation["answers_count"] = instance.answers.count()
         representation["user"] = UserSerializer(instance.user).data
+        representation["views"] = instance.hit_count.hits
         return representation
 
 

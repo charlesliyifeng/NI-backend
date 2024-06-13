@@ -1,5 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django.contrib.contenttypes.fields import GenericRelation
+from hitcount.models import HitCountMixin, HitCount
 from .managers import CustomUserManager
 
 # Custom user model
@@ -20,12 +22,17 @@ class Profile(models.Model):
     
 
 # Content related models
-class Question(models.Model):
+class Question(models.Model, HitCountMixin):
     title = models.CharField(max_length = 180)
     body = models.TextField()
     timestamp = models.DateTimeField(auto_now_add = True, auto_now = False, blank = True)
     updated = models.DateTimeField(auto_now = True, blank = True)
     user = models.ForeignKey(User, on_delete = models.SET_NULL, blank = True, null = True)
+
+    hit_count_generic = GenericRelation(
+        HitCount, object_id_field='object_pk',
+        related_query_name='hit_count_generic_relation'
+    )
 
     def __str__(self):
         return self.title

@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'djoser',
     'drf_spectacular',
     'corsheaders',
+    'hitcount',
 ]
 
 MIDDLEWARE = [

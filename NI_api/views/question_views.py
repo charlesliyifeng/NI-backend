@@ -1,4 +1,5 @@
-from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
+from rest_framework.generics import ListCreateAPIView, GenericAPIView
+from rest_framework.mixins import RetrieveModelMixin, UpdateModelMixin, DestroyModelMixin 
 from ..models import Question
 from ..serializers import (
     QuestionReadSerializer, 
@@ -9,6 +10,8 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from ..permissions import ReadOnly, IsOwner, IsStaff
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from drf_spectacular.utils import extend_schema_view, extend_schema
+from hitcount.models import HitCount
+from hitcount.views import HitCountMixin
 
 @extend_schema_view(
     list=extend_schema(summary="List all questions"),
@@ -38,7 +41,7 @@ class QuestionsList(ListCreateAPIView):
     partial_update=extend_schema(summary="Partial update a question", request=QuestionUpdateSerializer),
     destroy=extend_schema(summary="Delete a question"),
 )
-class QuestionDetail(RetrieveUpdateDestroyAPIView):
+class QuestionDetail(GenericAPIView, RetrieveModelMixin, UpdateModelMixin, DestroyModelMixin):
 
     queryset = Question.objects.all()
     authentication_classes = [JWTAuthentication]
@@ -49,3 +52,19 @@ class QuestionDetail(RetrieveUpdateDestroyAPIView):
             return QuestionUpdateSerializer
 
         return QuestionReadSerializer
+
+    def get(self, request, *args, **kwargs):
+        # increment hit count
+        question = Question.objects.get(pk=kwargs["pk"])
+        hit_count = HitCount.objects.get_for_object(question)
+        hit_count_response = HitCountMixin.hit_count(request, hit_count)
+        return self.retrieve(request, *args, **kwargs)
+
+    def put(self, request, *args, **kwargs):
+        return self.update(request, *args, **kwargs)
+
+    def patch(self, request, *args, **kwargs):
+        return self.partial_update(request, *args, **kwargs)
+
+    def delete(self, request, *args, **kwargs):
+        return self.destroy(request, *args, **kwargs)
