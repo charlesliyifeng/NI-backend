@@ -26,3 +26,6 @@ This project was built using the following tutorials:
 - https://blog.logrocket.com/django-rest-framework-create-api/
 - https://testdriven.io/blog/drf-serializers/
 - https://testdriven.io/blog/django-custom-user-model/
+- https://testdriven.io/blog/drf-views-part-3/
+- https://www.yellowduck.be/posts/counting-hits-objects-django
+- https://evileg.com/en/post/246/
