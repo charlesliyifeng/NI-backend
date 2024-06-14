@@ -28,7 +28,7 @@ class QuestionReadSerializer(serializers.ModelSerializer):
         representation["views"] = instance.hit_count.hits
         representation["votes"] = instance.votes.sum_rating()
         # get current vote of request user
-        representation["current_user_vote"] = 0
+        representation["current_user_vote"] = instance.votes.user_vote(self.context["request"].user)
         return representation
 
 

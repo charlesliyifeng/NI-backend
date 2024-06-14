@@ -170,7 +170,7 @@ REST_FRAMEWORK = {
 SPECTACULAR_SETTINGS = {
     'TITLE': 'NI API',
     'DESCRIPTION': 'API for Natural Intelligence',
-    'VERSION': '1.1.0',
+    'VERSION': '1.2.0',
 }
 
 # JWT settings

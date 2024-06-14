@@ -55,3 +55,10 @@ class LikeDislikeManager(models.Manager):
     def sum_rating(self):
         # We take the total rating
         return self.get_queryset().aggregate(Sum('vote')).get('vote__sum') or 0
+    
+    def user_vote(self, user):
+        # We take the rating of the current user
+        try:
+            return self.get_queryset().get(user=user).vote
+        except:
+            return 0
