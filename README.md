@@ -4,18 +4,6 @@ This is the backend of Natural Intelligence.
 
 The backend is deployed at: https://natural-intelligence-natural-intelligence-f5f122e7.koyeb.app/
 
-## TODO
-- integrate with frontend
-- integrate RAG prototype
-    - session-based history
-    - store AI answer in db
-- create / get user profile
-- views
-- comments
-- votes
-- searching
-- tagging
-
 ## Acknowledgements
 This project uses:
 - [Django](https://www.djangoproject.com/)
