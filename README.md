@@ -17,3 +17,4 @@ This project was built using the following tutorials:
 - https://testdriven.io/blog/drf-views-part-3/
 - https://www.yellowduck.be/posts/counting-hits-objects-django
 - https://evileg.com/en/post/246/
+- https://medium.com/@m.moshek/streaming-llm-output-with-django-react-and-langchain-tutorial-2963275b4f9c

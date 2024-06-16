@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
+    'daphne',
     'django.contrib.staticfiles',
     'rest_framework',
     'NI_api',
@@ -85,10 +86,11 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'NI.wsgi.application'
+# WSGI_APPLICATION = 'NI.wsgi.application'
+ASGI_APPLICATION = 'NI.asgi.application'
 
 # Custom user model
-AUTH_USER_MODEL = "NI_api.User"
+AUTH_USER_MODEL = 'NI_api.User'
 
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
