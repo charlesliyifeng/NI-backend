@@ -11,7 +11,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
         await self.accept()
 
     async def disconnect(self, close_code):
-        clear_session_history(self.session_id)
+        pass
 
     async def receive(self, text_data):
         text_data_json = json.loads(text_data)

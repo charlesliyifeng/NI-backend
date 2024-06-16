@@ -1,6 +1,6 @@
 from django.urls import re_path  
-from . import views  
+from .views.chatbot_views import ChatConsumer
   
 websocket_urlpatterns = [  
-    re_path(r'ws/chat/$', views.ChatConsumer.as_asgi()),  
+    re_path(r'ws/chat/$', ChatConsumer.as_asgi()),  
 ]
