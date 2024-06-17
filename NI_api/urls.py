@@ -8,7 +8,7 @@ from .views.answer_views import (
     AnswerDetail,
 )
 from .views.votes_views import VotesView
-from .views.chatbot_views import ChatConsumer
+from .chatbot.consumer import ChatConsumer
 from .models import Question, Answer, LikeDislike
 
 urlpatterns = [

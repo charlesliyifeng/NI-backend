@@ -1,4 +1,4 @@
-from ..chatbot.chatbot import setup_chain, clear_session_history
+from .chatbot import setup_chain, clear_session_history
 from channels.generic.websocket import AsyncWebsocketConsumer
 import json
 
