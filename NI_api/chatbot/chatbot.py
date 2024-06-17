@@ -7,12 +7,15 @@ from langchain_community.chat_message_histories import ChatMessageHistory
 from langchain_core.chat_history import BaseChatMessageHistory
 from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+import os
 
-REVIEWS_CHROMA_PATH = "./chroma_data"
+path = os.path.dirname(os.path.realpath(__file__))
+
+REVIEWS_CHROMA_PATH = path + "/chroma_data"
 dotenv.load_dotenv()
 
 # initialise language model
-model = ChatOpenAI(model="gpt-3.5-turbo-0125", temperature=0)
+model = ChatOpenAI(model="gpt-3.5-turbo-0125", temperature=0, streaming=True)
 
 # initialise chat history
 chat_history = {}
@@ -23,7 +26,10 @@ def get_session_history(session_id: str) -> BaseChatMessageHistory:
     return chat_history[session_id]
 
 def clear_session_history(session_id: str):
-    del chat_history[session_id]
+    try:
+        chat_history.pop(session_id)
+    except:
+        pass
 
 # initialise vector store
 vector_db = Chroma(
@@ -68,7 +74,7 @@ def setup_contextualize_prompt() -> ChatPromptTemplate:
 
 def setup_retriever() -> RunnableWithMessageHistory:
     contextualize_q_prompt = setup_contextualize_prompt()
-    retriever = vector_db.as_retriever(k=10)
+    retriever = vector_db.as_retriever(k=3)
     history_aware_retriever = create_history_aware_retriever(
         model, retriever, contextualize_q_prompt
     )
@@ -80,13 +86,13 @@ def setup_chain() -> RunnableWithMessageHistory:
     history_aware_retriever = setup_retriever()
     question_answer_chain = create_stuff_documents_chain(model, qa_prompt)
     rag_chain = create_retrieval_chain(history_aware_retriever, question_answer_chain)
-    
+
     conversational_rag_chain = RunnableWithMessageHistory(
         rag_chain,
         get_session_history,
         input_messages_key="input",
         history_messages_key="chat_history",
-        output_messages_key="output",
+        output_messages_key="answer",
     )
     
     return conversational_rag_chain
