@@ -1,19 +1,24 @@
-from .chatbot import setup_chain, clear_session_history
-from channels.generic.websocket import AsyncWebsocketConsumer
 import json
+
+from .chatbot.chatbot import setup_chain, clear_session_history
+from channels.generic.websocket import AsyncWebsocketConsumer
+from django.contrib.auth.models import AnonymousUser
 
 CHATBOT_NAME = "Assistant"
 chain = setup_chain()
 
 class ChatConsumer(AsyncWebsocketConsumer):
     async def connect(self):
-        self.session_id = "1"
         await self.accept()
-        print("Connected to " + str(self.session_id))
+        if self.scope["user"] is not AnonymousUser:
+            self.user_id = self.scope["user"].id
+        else:
+            self.user_id = "AnonymousUser"
+        print("Connected to " + str(self.user_id))
 
     async def disconnect(self, close_code):
-        clear_session_history(self.session_id)
-        print("Disconnected from " + str(self.session_id))
+        clear_session_history(self.user_id)
+        print("Disconnected from " + str(self.user_id))
 
     async def receive(self, text_data):
         text_data_json = json.loads(text_data)
@@ -24,7 +29,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
             # Stream the response
             async for chunk in chain.astream({'input': message},
                                             config={
-                                                "configurable": {"session_id": self.session_id}
+                                                "configurable": {"session_id": self.user_id}
                                             }):
                 
                 if ('answer' in chunk):

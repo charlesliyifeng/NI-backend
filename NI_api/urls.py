@@ -8,7 +8,6 @@ from .views.answer_views import (
     AnswerDetail,
 )
 from .views.votes_views import VotesView
-from .chatbot.consumer import ChatConsumer
 from .models import Question, Answer, LikeDislike
 
 urlpatterns = [
@@ -20,5 +19,4 @@ urlpatterns = [
     path('question/<int:pk>/dislike', VotesView.as_view(model=Question, vote_type=LikeDislike.DISLIKE)),
     path('answer/<int:pk>/like', VotesView.as_view(model=Answer, vote_type=LikeDislike.LIKE)),
     path('answer/<int:pk>/dislike', VotesView.as_view(model=Answer, vote_type=LikeDislike.DISLIKE)),
-    path('ws/chat/', ChatConsumer.as_asgi()), 
 ]
