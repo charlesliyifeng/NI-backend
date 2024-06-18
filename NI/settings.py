@@ -50,7 +50,6 @@ INSTALLED_APPS = [
 
     'channels',
     'rest_framework',
-    'channels_redis',
     'rest_framework_simplejwt',
 
     'NI_api',
@@ -93,12 +92,9 @@ WSGI_APPLICATION = 'NI.wsgi.application'
 ASGI_APPLICATION = 'NI.routing.application'
 
 CHANNEL_LAYERS = {
-    "default": {
-        "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {
-            "hosts": [('0.0.0.0', 6379)],
-        },
-    },
+    'default': {
+        'BACKEND': 'channels.layers.InMemoryChannelLayer',
+    }
 }
 
 # Custom user model
