@@ -6,7 +6,7 @@ from django.core.asgi import get_asgi_application
 
 from NI_api import routing
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "django_ws.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "NI.settings")
 
 
 application = ProtocolTypeRouter(
