@@ -25,6 +25,10 @@ class QuestionReadSerializer(serializers.ModelSerializer):
         representation["accepted_answer"] = instance.answers.filter(accepted=True).exists()
         representation["answers_count"] = instance.answers.count()
         representation["user"] = UserSerializer(instance.user).data
+        representation["views"] = instance.hit_count.hits
+        representation["votes"] = instance.votes.sum_rating()
+        # get current vote of request user
+        representation["current_user_vote"] = instance.votes.user_vote(self.context["request"].user)
         return representation
 
 
@@ -54,6 +58,9 @@ class AnswerReadSerializer(serializers.ModelSerializer):
     def to_representation(self, instance: Answer):
         representation = super().to_representation(instance)
         representation["user"] = UserSerializer(instance.user).data
+        representation["votes"] = instance.votes.sum_rating()
+        # get current vote of request user
+        representation["current_user_vote"] = instance.votes.user_vote(self.context["request"].user)
         return representation
 
 

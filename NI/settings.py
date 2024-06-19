@@ -47,17 +47,19 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'channels',
     'rest_framework',
+    'rest_framework_simplejwt',
     'NI_api',
     'djoser',
     'drf_spectacular',
     'corsheaders',
+    'hitcount',
 ]
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -85,9 +87,16 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'NI.wsgi.application'
+ASGI_APPLICATION = 'NI.routing.application'
+
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels.layers.InMemoryChannelLayer',
+    }
+}
 
 # Custom user model
-AUTH_USER_MODEL = "NI_api.User"
+AUTH_USER_MODEL = 'NI_api.User'
 
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
@@ -149,8 +158,6 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
 STATIC_URL = 'static/'
-STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
@@ -169,7 +176,7 @@ REST_FRAMEWORK = {
 SPECTACULAR_SETTINGS = {
     'TITLE': 'NI API',
     'DESCRIPTION': 'API for Natural Intelligence',
-    'VERSION': '1.1.0',
+    'VERSION': '1.2.0',
 }
 
 # JWT settings
@@ -188,3 +195,8 @@ DJOSER = {
         'current_user': 'NI_api.serializers.UserSerializer',
     },
 }
+
+# Hitcount settings
+HITCOUNT_KEEP_HIT_ACTIVE = { 'days': 7 }
+HITCOUNT_HITS_PER_IP_LIMIT = 0
+

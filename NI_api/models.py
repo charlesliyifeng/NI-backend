@@ -1,6 +1,8 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
-from .managers import CustomUserManager
+from django.contrib.contenttypes.fields import GenericRelation
+from hitcount.models import HitCountMixin, HitCount
+from .managers import CustomUserManager, LikeDislikeManager
 
 # Custom user model
 class User(AbstractUser):
@@ -19,13 +21,46 @@ class Profile(models.Model):
     profile_picture = models.ImageField(null = True, blank = True)
     
 
+# Like / Dislike
+from django.db import models
+from django.contrib.contenttypes.models import ContentType
+from django.contrib.contenttypes.fields import GenericForeignKey
+ 
+class LikeDislike(models.Model):
+    LIKE = 1
+    DISLIKE = -1
+ 
+    VOTES = (
+        (DISLIKE, 'Dislike'),
+        (LIKE, 'Like')
+    )
+ 
+    vote = models.SmallIntegerField(choices=VOTES)
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+ 
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
+    object_id = models.PositiveIntegerField()
+    content_object = GenericForeignKey()
+ 
+    objects = LikeDislikeManager()
+
+
 # Content related models
-class Question(models.Model):
+class Question(models.Model, HitCountMixin):
     title = models.CharField(max_length = 180)
     body = models.TextField()
     timestamp = models.DateTimeField(auto_now_add = True, auto_now = False, blank = True)
     updated = models.DateTimeField(auto_now = True, blank = True)
     user = models.ForeignKey(User, on_delete = models.SET_NULL, blank = True, null = True)
+    
+    # views
+    hit_count_generic = GenericRelation(
+        HitCount, object_id_field='object_pk',
+        related_query_name='hit_count_generic_relation'
+    )
+
+    # votes
+    votes = GenericRelation(LikeDislike, related_query_name='questions')
 
     def __str__(self):
         return self.title
@@ -43,5 +78,9 @@ class Answer(models.Model):
                                  blank = False, 
                                  null = False)
 
+    # votes
+    votes = GenericRelation(LikeDislike, related_query_name='answers')
+
     def __str__(self):
         return self.body
+    
