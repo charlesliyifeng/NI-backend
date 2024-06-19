@@ -1,1 +1,1 @@
-web: daphne NI.routing:application
+web: daphne -b 0.0.0.0 -p 8000 NI.routing:application
