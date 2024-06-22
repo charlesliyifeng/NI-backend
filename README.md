@@ -18,3 +18,4 @@ This project was built using the following tutorials:
 - https://www.yellowduck.be/posts/counting-hits-objects-django
 - https://evileg.com/en/post/246/
 - https://medium.com/@m.moshek/streaming-llm-output-with-django-react-and-langchain-tutorial-2963275b4f9c
+- https://dev.to/buurak/django-rest-framework-websocket-3pb6
