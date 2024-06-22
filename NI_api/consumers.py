@@ -17,36 +17,38 @@ class ChatConsumer(AsyncWebsocketConsumer):
         print("Connected to " + str(self.user_id))
 
     async def disconnect(self, close_code):
-        clear_session_history(self.user_id)
         print("Disconnected from " + str(self.user_id))
 
     async def receive(self, text_data):
         text_data_json = json.loads(text_data)
-        message = text_data_json["message"]
-        streaming = False
+        if text_data_json["type"] == "message":
+            message = text_data_json["message"]
+            streaming = False
 
-        try:
-            # Stream the response
-            async for chunk in chain.astream({'input': message},
-                                            config={
-                                                "configurable": {"session_id": self.user_id}
-                                            }):
-                
-                if ('answer' in chunk):
-                    event = "on_parser_stream"
-                    if (chunk['answer'] == ""):
-                        if (streaming):
-                            event = "on_parser_end"
-                            streaming = False
-                        else:
-                            event = "on_parser_start"
-                            streaming = True
+            try:
+                # Stream the response
+                async for chunk in chain.astream({'input': message},
+                                                config={
+                                                    "configurable": {"session_id": self.user_id}
+                                                }):
                     
-                    await self.send(text_data=json.dumps({
-                        'name': CHATBOT_NAME,
-                        'event': event,
-                        'message': chunk['answer'],
-                    }))
-
-        except Exception as e:
-            print(e)
+                    if ('answer' in chunk):
+                        event = "on_parser_stream"
+                        if (chunk['answer'] == ""):
+                            if (streaming):
+                                event = "on_parser_end"
+                                streaming = False
+                            else:
+                                event = "on_parser_start"
+                                streaming = True
+                        
+                        await self.send(text_data=json.dumps({
+                            'name': CHATBOT_NAME,
+                            'event': event,
+                            'message': chunk['answer'],
+                        }))
+            except Exception as e:
+                print(e)
+        elif text_data_json["type"] == "reset":
+            clear_session_history(self.user_id)
+            print("Session history cleared for " + str(self.user_id))
