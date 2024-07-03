@@ -8,6 +8,7 @@ from ..serializers import (
 )
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from ..permissions import ReadOnly, IsOwner, IsStaff
+from ..filters import QuestionFilterBackend
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework import filters
 from drf_spectacular.utils import extend_schema_view, extend_schema
@@ -20,12 +21,11 @@ from hitcount.views import HitCountMixin
 )
 class QuestionsList(ListCreateAPIView):
     
-    queryset = Question.objects.all().order_by('timestamp')
+    queryset = Question.objects.order_by('-timestamp')
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticatedOrReadOnly]
-    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    filter_backends = [filters.SearchFilter, QuestionFilterBackend]
     search_fields = ['title', '@body']
-    ordering_fields = ['timestamp']
 
     def get_serializer_class(self):
         if self.request.method == "POST":
