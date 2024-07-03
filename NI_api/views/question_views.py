@@ -11,9 +11,15 @@ from ..permissions import ReadOnly, IsOwner, IsStaff
 from ..filters import QuestionFilterBackend
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework import filters
+from rest_framework.pagination import PageNumberPagination
 from drf_spectacular.utils import extend_schema_view, extend_schema
 from hitcount.models import HitCount
 from hitcount.views import HitCountMixin
+
+class QuestionsPagination(PageNumberPagination):
+    page_size = 10
+    page_size_query_param = 'page_size'
+    max_page_size = 1000
 
 @extend_schema_view(
     list=extend_schema(summary="List all questions"),
@@ -26,6 +32,7 @@ class QuestionsList(ListCreateAPIView):
     permission_classes = [IsAuthenticatedOrReadOnly]
     filter_backends = [filters.SearchFilter, QuestionFilterBackend]
     search_fields = ['title', '@body']
+    pagination_class = QuestionsPagination
 
     def get_serializer_class(self):
         if self.request.method == "POST":
