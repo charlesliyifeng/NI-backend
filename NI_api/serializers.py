@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Question, Answer
+from .models import Question, Answer, Tag
 from djoser.serializers import (UserSerializer as BaseUserSerializer,
                                 UserCreateSerializer as BaseUserCreateSerializer)
 
@@ -12,6 +12,18 @@ class UserCreateSerializer(BaseUserCreateSerializer):
 class UserSerializer(BaseUserSerializer):
     class Meta(BaseUserSerializer.Meta):
         fields = ['id', 'username']
+
+
+# Tag serializers
+class TagSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tag
+        fields = ["id", "name", "description"]
+
+    def to_representation(self, instance: Tag):
+        representation = super().to_representation(instance)
+        representation["count"] = instance.question_set.count()
+        return representation
 
 
 # Question serializers
@@ -27,6 +39,7 @@ class QuestionReadSerializer(serializers.ModelSerializer):
         representation["user"] = UserSerializer(instance.user).data
         representation["views"] = instance.hit_count.hits
         representation["votes"] = instance.votes.sum_rating()
+        representation["tags"] = TagSerializer(instance.tags, many=True).data
         # get current vote of request user
         representation["current_user_vote"] = instance.votes.user_vote(self.context["request"].user)
         return representation
@@ -35,7 +48,7 @@ class QuestionReadSerializer(serializers.ModelSerializer):
 class QuestionCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Question
-        fields = ["id", "title", "body", "user"]
+        fields = ["id", "title", "body", "user", "tags"]
 
     def to_internal_value(self, data):
         resource_data = data.copy()

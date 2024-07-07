@@ -45,6 +45,15 @@ class LikeDislike(models.Model):
     objects = LikeDislikeManager()
 
 
+# Tag
+class Tag(models.Model):
+    name = models.CharField(max_length = 50, unique = True)
+    description = models.TextField(max_length = 500, blank = True)
+
+    def __str__(self):
+        return self.name
+
+
 # Content related models
 class Question(models.Model, HitCountMixin):
     title = models.CharField(max_length = 180)
@@ -52,6 +61,7 @@ class Question(models.Model, HitCountMixin):
     timestamp = models.DateTimeField(auto_now_add = True, auto_now = False, blank = True)
     updated = models.DateTimeField(auto_now = True, blank = True)
     user = models.ForeignKey(User, on_delete = models.SET_NULL, blank = True, null = True)
+    tags = models.ManyToManyField(Tag, blank = True)
     
     # views
     hit_count_generic = GenericRelation(
