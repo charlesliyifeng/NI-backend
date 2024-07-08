@@ -6,6 +6,11 @@ class QuestionFilterBackend(BaseFilterBackend):
     def filter_queryset(self, request, queryset, view):
         filter_by = request.query_params.get('filter', None)
         sort_by = request.query_params.get('sort', None)
+        tags = request.query_params.get('tags', None)
+
+        if tags:
+            tags = tags.split(',')
+            queryset = queryset.filter(tags__name__in=tags).distinct()
 
         if filter_by == "Accepted":
             queryset = queryset.filter(answers__accepted=True)
