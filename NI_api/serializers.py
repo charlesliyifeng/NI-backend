@@ -59,7 +59,7 @@ class QuestionCreateSerializer(serializers.ModelSerializer):
 class QuestionUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Question
-        fields = ["id", "title", "body"]
+        fields = ["id", "title", "body", "tags"]
 
 
 # Answer serializers
