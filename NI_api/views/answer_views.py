@@ -7,6 +7,7 @@ from ..serializers import (
 )
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from ..permissions import ReadOnly, IsOwner, IsStaff
+from ..filters import AnswerFilterBackend
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from drf_spectacular.utils import extend_schema_view, extend_schema
 
@@ -18,6 +19,7 @@ class AnswersList(ListCreateAPIView):
     
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticatedOrReadOnly]
+    filter_backends = [AnswerFilterBackend]
 
     def get_queryset(self):
         return Answer.objects.filter(question_id=self.kwargs["pk"])
