@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Question, Answer, Tag
+from .models import Question, Answer, Tag, ChatMessage, Conversation
 from djoser.serializers import (UserSerializer as BaseUserSerializer,
                                 UserCreateSerializer as BaseUserCreateSerializer)
 
@@ -93,3 +93,26 @@ class AnswerUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Answer
         fields = ["body", "accepted"]
+
+
+#  Chatbot serializers
+class ChatMessageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ChatMessage
+        fields = '__all__'
+
+class ConversationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model= Conversation
+        fields= '__all__'
+
+    def to_representation(self, instance: Conversation):
+        representation = super().to_representation(instance)
+        representation["messages"] = ChatMessageSerializer(instance.chatmessage_set.all(), many=True).data
+        return representation
+    
+    def to_internal_value(self, data):
+        resource_data = data.copy()
+        resource_data["user"] = self.context["request"].user.id
+        return super().to_internal_value(resource_data)
+

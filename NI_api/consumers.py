@@ -9,12 +9,14 @@ chain = setup_chain()
 
 class ChatConsumer(AsyncWebsocketConsumer):
     async def connect(self):
-        await self.accept()
-        if self.scope["user"] is not AnonymousUser:
+        if self.scope["user"] != AnonymousUser():
             self.user_id = self.scope["user"].id
+            await self.accept()
+            print("Connected to " + str(self.user_id))
         else:
             self.user_id = "AnonymousUser"
-        print("Connected to " + str(self.user_id))
+            await self.close()
+            print("Rejected " + str(self.user_id))
 
     async def disconnect(self, close_code):
         print("Disconnected from " + str(self.user_id))
