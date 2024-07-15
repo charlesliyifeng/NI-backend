@@ -13,6 +13,16 @@ class UserSerializer(BaseUserSerializer):
     class Meta(BaseUserSerializer.Meta):
         fields = ['id', 'username']
 
+    def to_representation(self, instance):
+        representation = super().to_representation(instance)
+        representation["profile"] = UserProfileSerializer(instance.profile).data
+        return representation
+    
+
+class UserProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        fields = ["bio", "profile_picture"]
+
 
 # Tag serializers
 class TagSerializer(serializers.ModelSerializer):

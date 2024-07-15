@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework_simplejwt',
     'NI_api',
+    'NI_api.apps.NiApiConfig',
     'djoser',
     'drf_spectacular',
     'corsheaders',
