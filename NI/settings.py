@@ -53,7 +53,6 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework_simplejwt',
     'NI_api',
-    'NI_api.apps.NiApiConfig',
     'djoser',
     'drf_spectacular',
     'corsheaders',
@@ -196,6 +195,9 @@ DJOSER = {
         'user_create': 'NI_api.serializers.UserCreateSerializer',
         'user': 'NI_api.serializers.UserSerializer',
         'current_user': 'NI_api.serializers.UserSerializer',
+    },
+    'PERMISSIONS': {
+        'user': ['rest_framework.permissions.AllowAny'],
     },
 }
 
