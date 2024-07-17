@@ -196,6 +196,9 @@ DJOSER = {
         'user': 'NI_api.serializers.UserSerializer',
         'current_user': 'NI_api.serializers.UserSerializer',
     },
+    'PERMISSIONS': {
+        'user': ['rest_framework.permissions.AllowAny'],
+    },
 }
 
 # Hitcount settings

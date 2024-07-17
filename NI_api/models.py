@@ -3,6 +3,7 @@ from django.contrib.auth.models import AbstractUser
 from django.contrib.contenttypes.fields import GenericRelation
 from hitcount.models import HitCountMixin, HitCount
 from .managers import CustomUserManager, LikeDislikeManager
+from django.conf import settings
 
 # Custom user model
 class User(AbstractUser):
@@ -16,10 +17,17 @@ class User(AbstractUser):
 
 # User profile
 class Profile(models.Model):
-    user = models.OneToOneField(User, on_delete = models.CASCADE)
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete = models.CASCADE)
     bio = models.TextField(max_length = 500, blank = True)
+    age = models.PositiveIntegerField(null = True, blank = True)
+    gender = models.CharField(max_length = 10, blank = True)
+    education = models.CharField(max_length = 50, blank = True)
+    hobby = models.CharField(max_length = 50, blank = True)
     profile_picture = models.ImageField(null = True, blank = True)
-    
+
+    def __str__(self):
+        return self.user.username + "'s profile"
+
 
 # Like / Dislike
 from django.db import models
