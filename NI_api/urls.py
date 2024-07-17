@@ -9,6 +9,7 @@ from .views.answer_views import (
 )
 from .views.votes_views import VotesView
 from .views.tag_views import TagsList
+from .views.profile_views import ProfileUpdate
 from .models import Question, Answer, LikeDislike
 
 urlpatterns = [
@@ -21,4 +22,5 @@ urlpatterns = [
     path('answer/<int:pk>/like', VotesView.as_view(model=Answer, vote_type=LikeDislike.LIKE)),
     path('answer/<int:pk>/dislike', VotesView.as_view(model=Answer, vote_type=LikeDislike.DISLIKE)),
     path('tags', TagsList.as_view()),
+    path('profile/<int:pk>/', ProfileUpdate.as_view()),
 ]

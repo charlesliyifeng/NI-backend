@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Question, Answer, Tag
+from .models import Question, Answer, Tag, Profile
 from djoser.serializers import (UserSerializer as BaseUserSerializer,
                                 UserCreateSerializer as BaseUserCreateSerializer)
 
@@ -11,7 +11,18 @@ class UserCreateSerializer(BaseUserCreateSerializer):
 
 class UserSerializer(BaseUserSerializer):
     class Meta(BaseUserSerializer.Meta):
-        fields = ['id', 'username']
+        fields = ['id', 'email', 'username']
+
+    def to_representation(self, instance):
+        representation = super().to_representation(instance)
+        representation["profile"] = UserProfileSerializer(instance.profile).data
+        return representation
+    
+
+class UserProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Profile
+        fields = "__all__"
 
 
 # Tag serializers
