@@ -2,6 +2,7 @@ from rest_framework import serializers
 from .models import Question, Answer, Tag, Profile
 from djoser.serializers import (UserSerializer as BaseUserSerializer,
                                 UserCreateSerializer as BaseUserCreateSerializer)
+from django.contrib.auth.models import AnonymousUser
 
 # User serializers
 class UserCreateSerializer(BaseUserCreateSerializer):
@@ -15,7 +16,8 @@ class UserSerializer(BaseUserSerializer):
 
     def to_representation(self, instance):
         representation = super().to_representation(instance)
-        representation["profile"] = UserProfileSerializer(instance.profile).data
+        if instance != AnonymousUser():
+            representation["profile"] = UserProfileSerializer(instance.profile).data
         return representation
     
 
@@ -41,11 +43,10 @@ class TagSerializer(serializers.ModelSerializer):
 class QuestionReadSerializer(serializers.ModelSerializer):
     class Meta:
         model = Question
-        fields = ["id", "title", "body", "timestamp", "updated", "user"]
+        fields = ["id", "title", "body", "timestamp", "updated", "user", "accepted_answer"]
    
     def to_representation(self, instance: Question):
         representation = super().to_representation(instance)
-        representation["accepted_answer"] = instance.answers.filter(accepted=True).exists()
         representation["answers_count"] = instance.answers.count()
         representation["user"] = UserSerializer(instance.user).data
         representation["views"] = instance.hit_count.hits
@@ -70,17 +71,18 @@ class QuestionCreateSerializer(serializers.ModelSerializer):
 class QuestionUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Question
-        fields = ["id", "title", "body", "tags"]
+        fields = ["id", "title", "body", "tags", "accepted_answer"]
 
 
 # Answer serializers
 class AnswerReadSerializer(serializers.ModelSerializer):
     class Meta:
         model = Answer
-        fields = ["id", "body", "accepted", "timestamp", "updated", "user", "question"]
+        fields = ["id", "body", "timestamp", "updated", "user", "question"]
 
     def to_representation(self, instance: Answer):
         representation = super().to_representation(instance)
+        representation["accepted"] = instance.question.accepted_answer == instance
         representation["user"] = UserSerializer(instance.user).data
         representation["votes"] = instance.votes.sum_rating()
         # get current vote of request user
@@ -103,4 +105,4 @@ class AnswerCreateSerializer(serializers.ModelSerializer):
 class AnswerUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Answer
-        fields = ["body", "accepted"]
+        fields = ["body"]

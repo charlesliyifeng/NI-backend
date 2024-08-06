@@ -70,6 +70,7 @@ class Question(models.Model, HitCountMixin):
     updated = models.DateTimeField(auto_now = True, blank = True)
     user = models.ForeignKey(User, on_delete = models.SET_NULL, blank = True, null = True)
     tags = models.ManyToManyField(Tag, blank = True)
+    accepted_answer = models.ForeignKey('Answer', on_delete = models.SET_NULL, blank = True, null = True, related_name="accepted_answer")
     
     # views
     hit_count_generic = GenericRelation(
@@ -86,7 +87,6 @@ class Question(models.Model, HitCountMixin):
 
 class Answer(models.Model):
     body = models.TextField()
-    accepted = models.BooleanField(default = False)
     timestamp = models.DateTimeField(auto_now_add = True, auto_now = False, blank = True)
     updated = models.DateTimeField(auto_now = True, blank = True)
     user = models.ForeignKey(User, on_delete = models.SET_NULL, blank = True, null = True)

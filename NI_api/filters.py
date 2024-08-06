@@ -13,9 +13,9 @@ class QuestionFilterBackend(BaseFilterBackend):
             queryset = queryset.filter(tags__name__in=tags).distinct()
 
         if filter_by == "Accepted":
-            queryset = queryset.filter(answers__accepted=True)
+            queryset = queryset.filter(accepted_answer__isnull=False)
         elif filter_by == "Not Accepted":
-            queryset = queryset.exclude(answers__accepted=True)
+            queryset = queryset.exclude(accepted_answer__isnull=False)
         elif filter_by == "No Answer":
             queryset = queryset.filter(answers__isnull=True)
         

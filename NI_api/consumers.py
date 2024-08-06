@@ -10,7 +10,7 @@ chain = setup_chain()
 class ChatConsumer(AsyncWebsocketConsumer):
     async def connect(self):
         await self.accept()
-        if self.scope["user"] is not AnonymousUser:
+        if self.scope["user"] != AnonymousUser():
             self.user_id = self.scope["user"].id
         else:
             self.user_id = "AnonymousUser"

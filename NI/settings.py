@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     'drf_spectacular',
     'corsheaders',
     'hitcount',
+    'django_extensions',
 ]
 
 MIDDLEWARE = [
@@ -171,6 +172,9 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema', 
 }
 
@@ -197,8 +201,9 @@ DJOSER = {
         'current_user': 'NI_api.serializers.UserSerializer',
     },
     'PERMISSIONS': {
-        'user': ['rest_framework.permissions.AllowAny'],
+        'user': ['NI_api.permissions.CurrentUserOrAdminOrReadOnly'],
     },
+    'HIDE_USERS': False,
 }
 
 # Hitcount settings
